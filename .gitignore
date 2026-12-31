@@ -1,0 +1,5 @@
+deploy/
+*.zip
+Arushi-New-Year.html
+node_modules/
+.vercel/

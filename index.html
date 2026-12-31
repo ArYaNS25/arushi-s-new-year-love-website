@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, Arushi</title>
+<meta name="claude:search" content="A romantic New Year greeting page made for one person, told as a scrolling love letter in chapters with photographs of a couple. It opens with a sealed envelope you tap, then moves through how they met, memories together, promises, and a closing wish for the year ahead. Dark midnight styling with gold accents, drifting hearts and fireworks. Like a digital love letter or anniversary scrapbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f4ece4;
+  --muted:#c9b8ab;
+  --gold:#e8c07d;
+  --rose:#e8899b;
+  --bg0:#0a0712;
+  --bg1:#150d1f;
+  --bg2:#1d1024;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg0);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden;height:100vh}
+
+/* ---------- ambient layers ---------- */
+#stars,#hearts,#fw{position:fixed;inset:0;pointer-events:none}
+#stars{z-index:0}
+#hearts{z-index:1}
+#fw{z-index:2;opacity:0;transition:opacity 1.2s}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+.heart{position:absolute;color:var(--rose);opacity:0;animation:rise linear forwards;font-size:14px}
+@keyframes rise{
+  0%{opacity:0;transform:translateY(0) rotate(0deg) scale(.6)}
+  12%{opacity:.75}
+  100%{opacity:0;transform:translateY(-110vh) rotate(260deg) scale(1.1)}
+}
+
+/* ---------- envelope gate ---------- */
+#gate{
+  position:fixed;inset:0;z-index:50;
+  background:radial-gradient(ellipse at 50% 45%,#2a1530 0%,#120a1a 55%,#070510 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:30px;text-align:center;padding:24px;
+  transition:opacity 1.1s ease,visibility 1.1s;
+}
+#gate.gone{opacity:0;visibility:hidden}
+.env{
+  width:min(300px,76vw);aspect-ratio:3/2;position:relative;cursor:pointer;
+  filter:drop-shadow(0 24px 50px rgba(232,137,155,.3));
+  animation:breathe 3.4s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.env svg{width:100%;height:100%;overflow:visible}
+.flap{transform-origin:50% 0%;transition:transform .9s cubic-bezier(.6,-0.3,.3,1.4)}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open{animation:none;transform:scale(1.06)}
+.gate-title{font-family:'Parisienne',cursive;font-size:clamp(2.1rem,7vw,3.4rem);color:var(--gold);line-height:1.1}
+.gate-sub{font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:var(--muted)}
+.tap{font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);opacity:.85;animation:pulse 2.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ---------- shell ---------- */
+main{position:relative;z-index:3}
+section{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12vh 7vw;position:relative;
+}
+.wrap{max-width:720px;width:100%;text-align:center}
+
+.reveal{opacity:0;transform:translateY(42px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}.d4{transition-delay:.6s}
+
+.kicker{
+  font-family:'Jost',sans-serif;font-weight:400;font-size:.68rem;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold);opacity:.75;margin-bottom:26px;
+}
+h1{font-family:'Parisienne',cursive;font-weight:400;font-size:clamp(2.8rem,11vw,5.6rem);line-height:1.05;color:var(--ink)}
+h2{font-family:'Parisienne',cursive;font-weight:400;font-size:clamp(2rem,6.5vw,3.3rem);line-height:1.2;color:var(--gold);margin-bottom:28px}
+p{font-size:clamp(1.12rem,3.3vw,1.42rem);line-height:1.85;color:var(--muted);font-weight:300;margin-bottom:1.15em}
+p strong{color:var(--ink);font-weight:600}
+p em{color:var(--rose);font-style:italic}
+.big{font-size:clamp(1.5rem,5vw,2.1rem);color:var(--ink);line-height:1.6;font-style:italic}
+
+.rule{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:34px auto;opacity:.7}
+
+/* ---------- photos ---------- */
+.polaroid{
+  background:#fbf6ef;padding:12px 12px 48px;border-radius:3px;
+  box-shadow:0 30px 60px rgba(0,0,0,.6);display:inline-block;max-width:330px;width:74vw;
+}
+.polaroid img{width:100%;display:block;border-radius:1px;aspect-ratio:3/4;object-fit:cover}
+.polaroid figcaption{
+  font-family:'Parisienne',cursive;color:#5b4a52;font-size:1.25rem;margin-top:14px;line-height:1.2;
+}
+.tilt-l{transform:rotate(-3deg)}
+.tilt-r{transform:rotate(2.5deg)}
+
+.pair{display:flex;gap:min(26px,4vw);justify-content:center;align-items:center;flex-wrap:wrap}
+.pair .polaroid{max-width:270px;width:38vw;min-width:150px;padding:9px 9px 34px}
+.pair .polaroid figcaption{font-size:1rem}
+
+.frame{
+  max-width:430px;width:84vw;border-radius:200px 200px 10px 10px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.65);border:1px solid rgba(232,192,125,.35);
+}
+.frame img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+
+/* ---------- special blocks ---------- */
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid rgba(232,192,125,.22);border-radius:18px;
+  padding:clamp(26px,6vw,46px);backdrop-filter:blur(7px);
+}
+.vow{
+  font-family:'Parisienne',cursive;font-size:clamp(1.65rem,5.6vw,2.6rem);
+  color:var(--gold);line-height:1.45;
+}
+.name{color:var(--rose)}
+.year{
+  font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.3em;
+  font-size:clamp(2.6rem,12vw,5.5rem);color:var(--ink);
+  text-shadow:0 0 34px rgba(232,192,125,.45);
+}
+.sig{font-family:'Parisienne',cursive;font-size:clamp(1.7rem,6vw,2.6rem);color:var(--rose);margin-top:12px}
+
+.list{list-style:none;text-align:left;max-width:520px;margin:0 auto}
+.list li{
+  font-size:clamp(1.05rem,3.1vw,1.3rem);color:var(--muted);line-height:1.75;
+  padding:14px 0 14px 34px;position:relative;font-weight:300;border-bottom:1px solid rgba(255,255,255,.06);
+}
+.list li:last-child{border-bottom:none}
+.list li::before{content:'♥';position:absolute;left:4px;top:15px;color:var(--rose);font-size:.85rem}
+
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);opacity:.5;animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+.bg-soft{background:radial-gradient(ellipse at 50% 30%,var(--bg2) 0%,var(--bg0) 70%)}
+.bg-warm{background:radial-gradient(ellipse at 50% 60%,#2a1424 0%,var(--bg0) 72%)}
+
+footer{
+  text-align:center;padding:60px 20px 80px;position:relative;z-index:3;
+  font-family:'Jost',sans-serif;font-size:.68rem;letter-spacing:.26em;
+  text-transform:uppercase;color:rgba(201,184,171,.4);
+}
+@media (max-width:480px){
+  section{padding:11vh 6vw}
+  .pair{gap:12px}
+}
+
+/* ---------- gallery rail ---------- */
+.rail{
+  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:10px 4px 24px;width:100%;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{
+  scroll-snap-align:center;flex:0 0 auto;min-width:0;
+  width:min(260px,66vw);background:#fbf6ef;padding:10px 10px 38px;border-radius:3px;
+  box-shadow:0 24px 46px rgba(0,0,0,.55);
+}
+.rail img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+.rail figcaption{font-family:'Parisienne',cursive;color:#5b4a52;font-size:1.05rem;margin-top:11px;line-height:1.2}
+.navs{display:flex;gap:14px;justify-content:center;margin-top:6px}
+.navs button{
+  background:transparent;border:1px solid rgba(232,192,125,.45);color:var(--gold);
+  width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1rem;
+  font-family:'Jost',sans-serif;transition:background .25s,transform .25s;
+}
+.navs button:hover{background:rgba(232,192,125,.14);transform:scale(1.07)}
+.navs button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body class="locked">
+
+<canvas id="stars"></canvas>
+<div id="hearts"></div>
+<canvas id="fw"></canvas>
+
+<!-- ENVELOPE GATE -->
+<div id="gate">
+  <div class="gate-sub">31 December &middot; a letter for you</div>
+  <div class="env" id="env">
+    <svg viewBox="0 0 300 200">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f6ddc4"/><stop offset="100%" stop-color="#e8b98d"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fdf0dd"/><stop offset="100%" stop-color="#eec8a0"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="22" width="300" height="156" rx="8" fill="url(#g1)"/>
+      <path d="M0 30 L150 130 L300 30 L300 22 L0 22 Z" fill="#dba775" opacity=".55"/>
+      <path d="M0 178 L110 100 L190 100 L300 178 Z" fill="#f0cda4" opacity=".75"/>
+      <g class="flap"><path d="M0 22 L150 128 L300 22 L300 14 Q300 8 292 8 L8 8 Q0 8 0 14 Z" fill="url(#g2)"/></g>
+      <circle cx="150" cy="112" r="20" fill="#c2566c"/>
+      <text x="150" y="120" font-size="20" text-anchor="middle" fill="#fbe6ea" font-family="Georgia,serif">A</text>
+    </svg>
+  </div>
+  <div class="gate-title">For Arushi</div>
+  <div class="tap" id="tap">tap to open</div>
+</div>
+
+<main id="main">
+
+  <!-- 1 -->
+  <section class="bg-soft">
+    <div class="wrap">
+      <div class="kicker reveal">Happy New Year, baby</div>
+      <h1 class="reveal d1">Arushi</h1>
+      <div class="rule reveal d2"></div>
+      <p class="big reveal d3">Before I say anything about this year&hellip;<br>I need to tell you about who I was before you.</p>
+    </div>
+    <div class="scroll-cue">scroll</div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <div class="wrap">
+      <div class="kicker reveal">Chapter one</div>
+      <h2 class="reveal d1">Before you</h2>
+      <p class="reveal d2">I started last year <strong>alone</strong>. Completely sad. I had quietly given up on the whole concept of love &mdash; I'd decided it was something that happened in songs and in other people's lives, but not in mine.</p>
+      <p class="reveal d3">Then I got admitted into IMT. And I walked through those doors <em>not looking for love at all.</em></p>
+      <p class="reveal d4" style="color:var(--gold)">But God had other plans.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="bg-warm">
+    <div class="wrap">
+      <div class="kicker reveal">Chapter two</div>
+      <h2 class="reveal d1">The very next day</h2>
+      <p class="reveal d2">The next day I met the most amazing woman I have ever seen. And I fell in love with her on first sight.</p>
+      <div class="reveal d3" style="margin:34px 0">
+        <div class="vow">Her name is<br><span class="name">Arushi Sarkar.</span></div>
+      </div>
+      <p class="reveal d4">I never thought this kind of thing existed. <strong>But it did. It was you.</strong></p>
+      <div class="reveal d4" style="margin-top:38px">
+        <figure class="polaroid tilt-l">
+          <img src="photos/p1-bench.jpg" alt="The two of us sitting together on a brick ledge at IMT">
+          <figcaption>where it all began</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <div class="wrap">
+      <div class="kicker reveal">Chapter three</div>
+      <h2 class="reveal d1">How I knew</h2>
+      <ul class="list reveal d2">
+        <li>The way you laughed.</li>
+        <li>The way you looked at me &mdash; and then laughed at my stupid jokes.</li>
+        <li>The way one day with you rearranged everything I believed.</li>
+      </ul>
+      <p class="reveal d3" style="margin-top:36px">I knew it was going to be you. <strong>You and only you.</strong></p>
+      <p class="reveal d4">I have never in my life been as focused as I was with the deal of becoming your boyfriend. Nothing has ever had my full attention like that.</p>
+      <div class="reveal d4" style="margin-top:40px">
+        <div class="pair">
+          <figure class="polaroid tilt-l"><img src="photos/p2-night.jpg" alt="A night selfie of us together"><figcaption>my favourite face</figcaption></figure>
+          <figure class="polaroid tilt-r"><img src="photos/p6-cafe.jpg" alt="Me kissing your cheek in a cafe"><figcaption>ordinary days</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gallery -->
+  <section>
+    <div class="wrap">
+      <div class="kicker reveal">Chapter four and a half</div>
+      <h2 class="reveal d1">Every ordinary day</h2>
+      <p class="reveal d2">Mirrors, lifts, sofas, staircases. Nothing fancy. Just us &mdash; and somehow every single one of them is my favourite.</p>
+      <div class="rail reveal d3" id="rail" tabindex="0" aria-label="Photo gallery, use arrow keys">
+        <figure><img src="photos/p8-mirror.jpg" alt="Mirror photo of us with flowers"><figcaption>flowers &amp; mirrors</figcaption></figure>
+        <figure><img src="photos/p9-formal.jpg" alt="Mirror selfie of us dressed formally"><figcaption>dressed up for nothing</figcaption></figure>
+        <figure><img src="photos/p10-lift.jpg" alt="Lift mirror selfie of us"><figcaption>lift pe pyaar</figcaption></figure>
+        <figure><img src="photos/p12-lights.jpg" alt="Us laughing under fairy lights"><figcaption>that laugh of yours</figcaption></figure>
+        <figure><img src="photos/p11-saree.jpg" alt="You in a saree holding my face"><figcaption>the one I stare at</figcaption></figure>
+      </div>
+      <div class="navs reveal d4">
+        <button id="prev" aria-label="Previous photo">&#8592;</button>
+        <button id="next" aria-label="Next photo">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="bg-warm">
+    <div class="wrap">
+      <div class="kicker reveal">Chapter four</div>
+      <h2 class="reveal d1">Thank you</h2>
+      <p class="reveal d2">Thank you for being there for me. For tolerating my rage baiting and all my stupid behaviour. For staying when I was being <em>exactly</em> the way I get.</p>
+      <div class="reveal d3" style="margin:36px 0">
+        <div class="card">
+          <p style="margin:0" class="big">I am <em>thoda bhulakad</em>&hellip;<br>but I never forget that I belong to you.<br><span style="color:var(--gold)">I am yours and only yours.</span></p>
+        </div>
+      </div>
+      <div class="reveal d4">
+        <div class="pair">
+          <figure class="polaroid tilt-r"><img src="photos/p3-fest.jpg" alt="Us at a night festival with the stage lit up behind"><figcaption>our kind of chaos</figcaption></figure>
+          <figure class="polaroid tilt-l"><img src="photos/p4-crowd.jpg" alt="Us in the crowd at a concert"><figcaption>in the crowd, only you</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <div class="wrap">
+      <div class="kicker reveal">Chapter five</div>
+      <h2 class="reveal d1">My promise</h2>
+      <div class="reveal d2">
+        <figure class="frame" style="margin:0 auto 40px">
+          <img src="photos/p5-arch.jpg" alt="Us kissing under a lit heart-shaped arch">
+        </figure>
+      </div>
+      <p class="reveal d3">I will always be there for you. <strong>Now and forever.</strong></p>
+      <div class="reveal d4" style="margin-top:30px">
+        <div class="vow">Aur shaadi toh aapse hi karunga&hellip;<br><span class="name">warna nahi karunga.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="bg-warm">
+    <div class="wrap">
+      <div class="kicker reveal">Chapter six</div>
+      <h2 class="reveal d1">Next season</h2>
+      <p class="reveal d2">You made <strong>IMT Ghaziabad</strong> the most memorable place of my entire life. Every brick of that campus has you in it now.</p>
+      <p class="reveal d3">And now it's time for <strong style="color:var(--gold)">Dubai</strong> to become the next season of Bridgerton for our love story.</p>
+      <div class="reveal d4" style="margin-top:38px">
+        <figure class="polaroid tilt-r">
+          <img src="photos/p7-dressed.jpg" alt="The two of us dressed up together">
+          <figcaption>season two loading&hellip;</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="bg-soft" id="finale">
+    <div class="wrap">
+      <div class="kicker reveal">And so</div>
+      <div class="year reveal d1">2027</div>
+      <div class="rule reveal d2"></div>
+      <h2 class="reveal d2" style="margin-top:10px">Happy New Year, baby</h2>
+      <p class="big reveal d3">I love you so, so much.<br><span style="color:var(--gold)">Always and forever, till the day I die.</span></p>
+      <div class="sig reveal d4">&mdash; yours, only yours</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>made with my whole heart &middot; for arushi sarkar</footer>
+
+<script>
+/* ---------- stars ---------- */
+(function(){
+  const c=document.getElementById('stars'),x=c.getContext('2d');
+  let pts=[];
+  function size(){
+    c.width=innerWidth;c.height=innerHeight;
+    pts=[];const n=Math.min(170,Math.floor(innerWidth*innerHeight/9000));
+    for(let i=0;i<n;i++)pts.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.25,p:Math.random()*Math.PI*2,s:.4+Math.random()*.9});
+  }
+  size();addEventListener('resize',size);
+  let t=0;
+  (function loop(){
+    t+=.016;x.clearRect(0,0,c.width,c.height);
+    for(const p of pts){
+      const a=.18+.55*(Math.sin(t*p.s+p.p)*.5+.5);
+      x.globalAlpha=a;x.fillStyle=Math.random()<.5?'#fff':'#f5d9b5';
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+    }
+    x.globalAlpha=1;requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- floating hearts ---------- */
+(function(){
+  const box=document.getElementById('hearts');
+  const glyphs=['♥','♡','❥'];
+  function spawn(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.bottom='-40px';
+    h.style.fontSize=(10+Math.random()*20)+'px';
+    const d=9+Math.random()*9;
+    h.style.animationDuration=d+'s';
+    h.style.color=Math.random()<.35?'#e8c07d':'#e8899b';
+    box.appendChild(h);
+    setTimeout(()=>h.remove(),d*1000+300);
+  }
+  setInterval(spawn,900);
+  for(let i=0;i<6;i++)setTimeout(spawn,i*400);
+})();
+
+/* ---------- reveal on scroll ---------- */
+(function(){
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+/* ---------- envelope gate ---------- */
+(function(){
+  const gate=document.getElementById('gate'),env=document.getElementById('env'),tap=document.getElementById('tap');
+  let done=false;
+  function open(){
+    if(done)return;done=true;
+    env.classList.add('open');
+    tap.textContent='';
+    setTimeout(()=>{
+      gate.classList.add('gone');
+      document.body.classList.remove('locked');
+      window.scrollTo(0,0);
+    },900);
+  }
+  gate.addEventListener('click',open);
+  gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
+  env.setAttribute('tabindex','0');
+})();
+
+/* ---------- fireworks at the finale ---------- */
+(function(){
+  const c=document.getElementById('fw'),x=c.getContext('2d');
+  function size(){c.width=innerWidth;c.height=innerHeight}
+  size();addEventListener('resize',size);
+  let parts=[],on=false,timer=null;
+  const cols=['#e8c07d','#e8899b','#fff2d8','#f3a7b8','#ffd79a'];
+  function burst(){
+    const cx=innerWidth*(.15+Math.random()*.7), cy=innerHeight*(.15+Math.random()*.45);
+    const col=cols[Math.floor(Math.random()*cols.length)], n=50+Math.floor(Math.random()*40);
+    for(let i=0;i<n;i++){
+      const a=Math.PI*2*i/n+Math.random()*.2, v=1.6+Math.random()*4.1;
+      parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:col,r:1+Math.random()*1.6});
+    }
+  }
+  function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    parts=parts.filter(p=>p.life>0);
+    for(const p of parts){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.989;p.vy*=.989;p.life-=.0115;
+      x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.col;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+    }
+    x.globalAlpha=1;
+    if(on||parts.length)requestAnimationFrame(loop);
+  }
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting&&!on){
+        on=true;c.style.opacity='1';burst();loop();
+        timer=setInterval(()=>{burst();if(Math.random()<.4)setTimeout(burst,320)},1500);
+      }else if(!e.isIntersecting&&on){
+        on=false;c.style.opacity='0';clearInterval(timer);
+      }
+    });
+  },{threshold:.4});
+  io.observe(document.getElementById('finale'));
+})();
+
+/* ---------- gallery rail ---------- */
+(function(){
+  const rail=document.getElementById('rail');
+  if(!rail)return;
+  const step=()=>rail.querySelector('figure').getBoundingClientRect().width+16;
+  document.getElementById('prev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+  document.getElementById('next').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+  rail.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'})}
+    if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'})}
+  });
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0712">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="For Arushi">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy New Year, Arushi ❤️">
+<meta property="og:description" content="A letter for you. Tap to open.">
+<meta property="og:image" content="https://arushi-new-year.vercel.app/photos/p1-bench.jpg">
+<meta property="og:url" content="https://arushi-new-year.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <title>Happy New Year, Arushi</title>
 <meta name="claude:search" content="A romantic New Year greeting page made for one person, told as a scrolling love letter in chapters with photographs of a couple. It opens with a sealed envelope you tap, then moves through how they met, memories together, promises, and a closing wish for the year ahead. Dark midnight styling with gold accents, drifting hearts and fireworks. Like a digital love letter or anniversary scrapbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,18 +30,21 @@
   --bg2:#1d1024;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   background:var(--bg0);
   color:var(--ink);
   font-family:'Cormorant Garamond',Georgia,serif;
-  overflow-x:hidden;
+  overflow-x:hidden;overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  text-rendering:optimizeLegibility;
 }
+img{max-width:100%}
 body.locked{overflow:hidden;height:100vh}
 
 /* ---------- ambient layers ---------- */
-#stars,#hearts,#fw{position:fixed;inset:0;pointer-events:none}
+#stars,#hearts,#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #stars{z-index:0}
 #hearts{z-index:1}
 #fw{z-index:2;opacity:0;transition:opacity 1.2s}
@@ -45,7 +59,8 @@ body.locked{overflow:hidden;height:100vh}
 
 /* ---------- envelope gate ---------- */
 #gate{
-  position:fixed;inset:0;z-index:50;
+  position:fixed;inset:0;z-index:50;height:100svh;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
   background:radial-gradient(ellipse at 50% 45%,#2a1530 0%,#120a1a 55%,#070510 100%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:30px;text-align:center;padding:24px;
@@ -71,7 +86,8 @@ body.locked{overflow:hidden;height:100vh}
 main{position:relative;z-index:3}
 section{
   min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:12vh 7vw;position:relative;
+  padding:12vh max(7vw,env(safe-area-inset-left)) 12vh max(7vw,env(safe-area-inset-right));
+  position:relative;
 }
 .wrap{max-width:720px;width:100%;text-align:center}
 
@@ -155,9 +171,34 @@ footer{
   font-family:'Jost',sans-serif;font-size:.68rem;letter-spacing:.26em;
   text-transform:uppercase;color:rgba(201,184,171,.4);
 }
+/* ---------- phones ---------- */
 @media (max-width:480px){
-  section{padding:11vh 6vw}
-  .pair{gap:12px}
+  section{padding:10vh 6vw}
+  .pair{gap:10px}
+  .pair .polaroid{width:42vw;min-width:0;padding:7px 7px 28px}
+  .pair .polaroid figcaption{font-size:.9rem}
+  .polaroid{width:78vw;padding:10px 10px 40px}
+  .rail figure{width:72vw}
+  .list li{padding:12px 0 12px 30px}
+  .rule{margin:26px auto}
+  footer{padding:46px 20px calc(60px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){
+  .pair{flex-direction:column}
+  .pair .polaroid{width:72vw}
+}
+/* touch devices: no hover states, finger-sized buttons */
+@media (hover:none){
+  .navs button{width:52px;height:52px;font-size:1.15rem}
+  .navs button:hover{background:transparent;transform:none}
+  .navs button:active{background:rgba(232,192,125,.2);transform:scale(.94)}
+  .env{cursor:default}
+}
+/* people who ask their phone to cut down motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.15s !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
 }
 
 /* ---------- gallery rail ---------- */
@@ -280,26 +321,6 @@ footer{
   </section>
 
 
-  <!-- gallery -->
-  <section>
-    <div class="wrap">
-      <div class="kicker reveal">Chapter four and a half</div>
-      <h2 class="reveal d1">Every ordinary day</h2>
-      <p class="reveal d2">Mirrors, lifts, sofas, staircases. Nothing fancy. Just us &mdash; and somehow every single one of them is my favourite.</p>
-      <div class="rail reveal d3" id="rail" tabindex="0" aria-label="Photo gallery, use arrow keys">
-        <figure><img loading="lazy" decoding="async" src="photos/p8-mirror.jpg" alt="Mirror photo of us with flowers"><figcaption>flowers &amp; mirrors</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="photos/p9-formal.jpg" alt="Mirror selfie of us dressed formally"><figcaption>dressed up for nothing</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="photos/p10-lift.jpg" alt="Lift mirror selfie of us"><figcaption>lift pe pyaar</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="photos/p12-lights.jpg" alt="Us laughing under fairy lights"><figcaption>that laugh of yours</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="photos/p11-saree.jpg" alt="You in a saree holding my face"><figcaption>the one I stare at</figcaption></figure>
-      </div>
-      <div class="navs reveal d4">
-        <button id="prev" aria-label="Previous photo">&#8592;</button>
-        <button id="next" aria-label="Next photo">&#8594;</button>
-      </div>
-    </div>
-  </section>
-
   <!-- 5 -->
   <section class="bg-warm">
     <div class="wrap">
@@ -316,6 +337,26 @@ footer{
           <figure class="polaroid tilt-r"><img loading="lazy" decoding="async" src="photos/p3-fest.jpg" alt="Us at a night festival with the stage lit up behind"><figcaption>our kind of chaos</figcaption></figure>
           <figure class="polaroid tilt-l"><img loading="lazy" decoding="async" src="photos/p4-crowd.jpg" alt="Us in the crowd at a concert"><figcaption>in the crowd, only you</figcaption></figure>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- gallery -->
+  <section>
+    <div class="wrap">
+      <div class="kicker reveal">Chapter four, continued</div>
+      <h2 class="reveal d1">Every ordinary day</h2>
+      <p class="reveal d2">Mirrors, lifts, sofas, staircases. Nothing fancy. Just us &mdash; and somehow every single one of them is my favourite.</p>
+      <div class="rail reveal d3" id="rail" tabindex="0" aria-label="Photo gallery, use arrow keys">
+        <figure><img loading="lazy" decoding="async" src="photos/p8-mirror.jpg" alt="Mirror photo of us with flowers"><figcaption>flowers &amp; mirrors</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="photos/p9-formal.jpg" alt="Mirror selfie of us dressed formally"><figcaption>dressed up for nothing</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="photos/p10-lift.jpg" alt="Lift mirror selfie of us"><figcaption>lift pe pyaar</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="photos/p12-lights.jpg" alt="Us laughing under fairy lights"><figcaption>that laugh of yours</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="photos/p11-saree.jpg" alt="You in a saree holding my face"><figcaption>the one I stare at</figcaption></figure>
+      </div>
+      <div class="navs reveal d4">
+        <button id="prev" aria-label="Previous photo">&#8592;</button>
+        <button id="next" aria-label="Next photo">&#8594;</button>
       </div>
     </div>
   </section>
@@ -370,25 +411,37 @@ footer{
 <footer>made with my whole heart &middot; for arushi sarkar</footer>
 
 <script>
+/* ---------- device/motion flags ---------- */
+const SMALL = Math.min(innerWidth,innerHeight) < 600;
+const CALM  = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR   = Math.min(devicePixelRatio||1, SMALL?2:1.5);
+let AWAKE = true;
+document.addEventListener('visibilitychange',()=>{AWAKE=!document.hidden});
+
 /* ---------- stars ---------- */
 (function(){
   const c=document.getElementById('stars'),x=c.getContext('2d');
   let pts=[];
   function size(){
-    c.width=innerWidth;c.height=innerHeight;
-    pts=[];const n=Math.min(170,Math.floor(innerWidth*innerHeight/9000));
-    for(let i=0;i<n;i++)pts.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.25,p:Math.random()*Math.PI*2,s:.4+Math.random()*.9});
+    c.width=c.clientWidth*DPR;c.height=c.clientHeight*DPR;
+    pts=[];const n=Math.min(SMALL?80:170,Math.floor(c.clientWidth*c.clientHeight/(SMALL?5200:9000)));
+    for(let i=0;i<n;i++)pts.push({x:Math.random()*c.width,y:Math.random()*c.height,r:(Math.random()*1.3+.25)*DPR,p:Math.random()*Math.PI*2,s:.4+Math.random()*.9});
   }
-  size();addEventListener('resize',size);
+  size();
+  // only resize on a real orientation/width change, not when the phone URL bar hides
+  let lastW=innerWidth;
+  addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)>1){lastW=innerWidth;size()}});
   let t=0;
   (function loop(){
-    t+=.016;x.clearRect(0,0,c.width,c.height);
+    requestAnimationFrame(loop);
+    if(!AWAKE)return;
+    t+=CALM?0:.016;x.clearRect(0,0,c.width,c.height);
     for(const p of pts){
       const a=.18+.55*(Math.sin(t*p.s+p.p)*.5+.5);
       x.globalAlpha=a;x.fillStyle=Math.random()<.5?'#fff':'#f5d9b5';
       x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
     }
-    x.globalAlpha=1;requestAnimationFrame(loop);
+    x.globalAlpha=1;
   })();
 })();
 
@@ -409,8 +462,10 @@ footer{
     box.appendChild(h);
     setTimeout(()=>h.remove(),d*1000+300);
   }
-  setInterval(spawn,900);
-  for(let i=0;i<6;i++)setTimeout(spawn,i*400);
+  if(!CALM){
+    setInterval(()=>{if(AWAKE)spawn()}, SMALL?1500:900);
+    for(let i=0;i<(SMALL?3:6);i++)setTimeout(spawn,i*400);
+  }
 })();
 
 /* ---------- reveal on scroll ---------- */
@@ -435,6 +490,7 @@ footer{
       window.scrollTo(0,0);
     },900);
   }
+  gate.addEventListener('pointerup',open);
   gate.addEventListener('click',open);
   gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
   env.setAttribute('tabindex','0');
@@ -443,23 +499,27 @@ footer{
 /* ---------- fireworks at the finale ---------- */
 (function(){
   const c=document.getElementById('fw'),x=c.getContext('2d');
-  function size(){c.width=innerWidth;c.height=innerHeight}
-  size();addEventListener('resize',size);
+  function size(){c.width=c.clientWidth*DPR;c.height=c.clientHeight*DPR}
+  size();
+  let lw=innerWidth;
+  addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)>1){lw=innerWidth;size()}});
   let parts=[],on=false,timer=null;
   const cols=['#e8c07d','#e8899b','#fff2d8','#f3a7b8','#ffd79a'];
   function burst(){
-    const cx=innerWidth*(.15+Math.random()*.7), cy=innerHeight*(.15+Math.random()*.45);
-    const col=cols[Math.floor(Math.random()*cols.length)], n=50+Math.floor(Math.random()*40);
+    const cx=c.width*(.15+Math.random()*.7), cy=c.height*(.15+Math.random()*.45);
+    const col=cols[Math.floor(Math.random()*cols.length)];
+    const n=(SMALL?44:50)+Math.floor(Math.random()*(SMALL?26:40));
     for(let i=0;i<n;i++){
-      const a=Math.PI*2*i/n+Math.random()*.2, v=1.6+Math.random()*4.1;
-      parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:col,r:1+Math.random()*1.6});
+      const a=Math.PI*2*i/n+Math.random()*.2, v=(1.6+Math.random()*4.1)*DPR;
+      parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:col,
+                  r:(SMALL?1.7:1)*(1+Math.random()*1.6)*DPR});
     }
   }
   function loop(){
     x.clearRect(0,0,c.width,c.height);
     parts=parts.filter(p=>p.life>0);
     for(const p of parts){
-      p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.989;p.vy*=.989;p.life-=.0115;
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.035*DPR;p.vx*=.989;p.vy*=.989;p.life-=.0098;
       x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.col;
       x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
     }
@@ -469,13 +529,14 @@ footer{
   const io=new IntersectionObserver(es=>{
     es.forEach(e=>{
       if(e.isIntersecting&&!on){
-        on=true;c.style.opacity='1';burst();loop();
-        timer=setInterval(()=>{burst();if(Math.random()<.4)setTimeout(burst,320)},1500);
+        if(CALM){c.style.opacity='0';return}
+        on=true;c.style.opacity='1';burst();setTimeout(burst,380);loop();
+        timer=setInterval(()=>{if(!AWAKE)return;burst();if(Math.random()<.55)setTimeout(burst,340)},SMALL?950:1300);
       }else if(!e.isIntersecting&&on){
         on=false;c.style.opacity='0';clearInterval(timer);
       }
     });
-  },{threshold:.4});
+  },{threshold:.15});
   io.observe(document.getElementById('finale'));
 })();
 

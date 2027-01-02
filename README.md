@@ -2,7 +2,7 @@
 
 A scrolling love letter built as a single static page.
 
-**Live:** https://arushi-new-year.vercel.app
+**Live:** published as a Claude artifact (see below) — no longer on Vercel.
 
 ## What's here
 
